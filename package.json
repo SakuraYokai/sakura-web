@@ -1,0 +1,21 @@
+{
+  "scripts": {
+    "dev": "concurrently -k \"bun run web\" \"bun run scss\" \"bun run script\" \"bun run sync\"",
+    "web": "bun run --watch --poll server.ts",
+    "scss": "sass --watch --poll style/scss:style/css",
+    "script": "bun build --watch --poll ./script/typescript/Main.ts --outdir ./script/javascript --target browser",
+    "sync": "browser-sync start --config bs-config.cjs",
+    "build:css": "sass style/scss:style/css --style=compressed",
+    "build:script": "bun build ./script/typescript/Main.ts --outdir ./script/javascript --target browser --minify"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.4",
+    "browser-sync": "^3.0.4",
+    "concurrently": "^10.0.7",
+    "sass": "^1.108.2"
+  },
+  "trustedDependencies": [
+    "@parcel/watcher"
+  ],
+  "dependencies": {}
+}

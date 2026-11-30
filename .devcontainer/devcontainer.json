@@ -1,0 +1,31 @@
+{
+  "name": "IndieWeb - Bun",
+  "image": "mcr.microsoft.com/devcontainers/base:debian",
+
+  "features": {},
+
+  "postCreateCommand": "curl -fsSL https://bun.sh/install | bash",
+
+  "forwardPorts": [3000, 3001],
+
+  "portsAttributes": {
+    "3000": {
+      "label": "SakuraYokai dev server",
+      "onAutoForward": "silent"
+    },
+    "3001": {
+      "label": "SakuraYokai hot reload",
+      "onAutoForward": "openBrowser"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "oven.bun-vscode"
+      ]
+    }
+  },
+
+  "remoteUser": "vscode"
+}

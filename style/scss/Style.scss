@@ -1,0 +1,53 @@
+@use "GlobalVariables";
+
+body {
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+    background: #ffffff;
+    color: #222;
+}
+
+a {
+    color: #2864a0;
+}
+
+header {
+    margin-bottom: 40px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+footer{
+    background-color: #00000033;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 99vw;
+    align-content: center;
+    padding-left: 1vw;
+    padding-bottom: .5vh;
+    padding-top: .5vh;
+    font-size: 2vh;
+}
+
+.pixelCanvas{
+    position: fixed;
+    z-index: -10;
+    pointer-events: none;
+}
+
+.overlayCanvas{
+    @extend .pixelCanvas;
+    z-index: 100;
+    pointer-events: none;
+}
